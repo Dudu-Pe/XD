@@ -1,0 +1,778 @@
+/* ==========================================================================
+   Regla 60-30-10 en :root
+   60% Blanco hueso (#F7F4EE) · 30% Azul marino (#14274E) · 10% Naranja (#F28C28)
+   ========================================================================== */
+:root {
+  --bg-bone: #F7F4EE;
+  --navy: #14274E;
+  --orange: #F28C28;
+  --card-white: #FFFFFF;
+  --text-muted: #5A6270;
+  --border-soft: #D8D3C8;
+
+  /* H8 Diseño estético y minimalista: Escala tipográfica clara y jerarquizada */
+  --font-base: 1rem;
+  --font-accessible-base: 1.125rem; /* Mínimo 18px en Pantalla 3 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+  --touch-min: 44px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* H1 Visibilidad del estado del sistema: Foco visible claro para teclado y accesibilidad */
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-bone);
+  color: var(--navy);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--font-base);
+  line-height: 1.45;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+/* Contenedor centrado con ancho máximo de 480 px para conservar la vista móvil */
+.app-wrapper {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background-color: var(--bg-bone);
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Selector superior de las 3 pantallas
+   -------------------------------------------------------------------------- */
+/* H4 Consistencia y estándares: Navegación superior uniforme entre segmentos */
+.segment-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background-color: var(--bg-bone);
+  border-bottom: 1px solid var(--border-soft);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.segment-btn {
+  min-height: var(--touch-min);
+  padding: 0.45rem 0.4rem;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background-color: var(--card-white);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.segment-btn.active {
+  background-color: var(--navy);
+  color: var(--card-white);
+}
+
+/* --------------------------------------------------------------------------
+   Estructura de cada pantalla tipo celular
+   -------------------------------------------------------------------------- */
+.phone-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  background-color: var(--bg-bone);
+}
+
+.phone-screen[hidden] {
+  display: none;
+}
+
+/* Header azul marino */
+.app-header {
+  background-color: var(--navy);
+  color: var(--card-white);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 2px solid var(--navy);
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--card-white);
+}
+
+.icon-btn {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  background-color: transparent;
+  color: var(--card-white);
+  border: 1.5px solid var(--card-white);
+  border-radius: var(--radius-sm);
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Área principal con espacio inferior para no quedar tapada por la barra fija */
+.screen-content {
+  flex: 1;
+  padding: 1rem 1rem 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Banner de estado / confirmación */
+.feedback-banner {
+  display: none;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: var(--navy);
+  color: var(--card-white);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.feedback-banner.visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Recuadro punteado "Simulación de IA"
+   -------------------------------------------------------------------------- */
+/* H8 Diseño estético y minimalista: Agrupación visual clara de sugerencias IA */
+.ai-box {
+  position: relative;
+  border: 2px dashed var(--navy);
+  border-radius: var(--radius-md);
+  padding: 1rem 0.9rem 0.9rem;
+  background-color: var(--card-white);
+}
+
+.ai-badge {
+  display: inline-block;
+  background-color: var(--navy);
+  color: var(--card-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.45rem;
+}
+
+.ai-title {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.ai-text {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.chips-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.chip-btn {
+  min-height: var(--touch-min);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--navy);
+  background-color: var(--bg-bone);
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip-btn.selected {
+  background-color: var(--navy);
+  color: var(--card-white);
+}
+
+/* --------------------------------------------------------------------------
+   Títulos de sección y tarjetas blancas
+   -------------------------------------------------------------------------- */
+.section-heading {
+  margin: 0.15rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.card {
+  background-color: var(--card-white);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  box-shadow: 0 2px 6px rgba(20, 39, 78, 0.06);
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.card-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.card-subtitle {
+  margin: 0.15rem 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Botón corazón ♡ */
+.heart-btn {
+  min-width: var(--touch-min);
+  min-height: var(--touch-min);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background-color: var(--card-white);
+  color: var(--navy);
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heart-btn.saved {
+  background-color: var(--navy);
+  color: var(--card-white);
+}
+
+/* Etiqueta de fecha límite: fondo naranja, texto azul marino */
+.alert-row {
+  margin-top: 0.55rem;
+}
+
+.deadline-tag {
+  display: inline-block;
+  background-color: var(--orange);
+  color: var(--navy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Detalles desplegables "Ver más…" */
+.collapsible-details {
+  margin-top: 0.65rem;
+  padding: 0.65rem;
+  background-color: var(--bg-bone);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+
+.collapsible-details p {
+  margin: 0;
+}
+
+/* Fila de acciones en tarjeta */
+.card-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* Botón principal naranja con texto azul marino */
+/* Ley de Fitts: Tamaño generoso y fácil de pulsar */
+.primary-btn {
+  min-height: var(--touch-min);
+  padding: 0.6rem 1.15rem;
+  background-color: var(--orange);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-btn:disabled {
+  background-color: var(--bg-bone);
+  color: var(--navy);
+  opacity: 0.85;
+  cursor: default;
+}
+
+.text-link-btn {
+  min-height: var(--touch-min);
+  padding: 0.45rem 0.5rem;
+  background: transparent;
+  border: none;
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Tarjeta Guardados (3) */
+.card-saved-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.saved-bell {
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+/* --------------------------------------------------------------------------
+   Barra inferior fija (4 opciones)
+   -------------------------------------------------------------------------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: var(--navy);
+  border-top: 2px solid var(--navy);
+  z-index: 20;
+}
+
+.bottom-nav-item {
+  min-height: 52px;
+  padding: 0.45rem 0.25rem;
+  background: transparent;
+  color: var(--card-white);
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bottom-nav-item:last-child {
+  border-right: none;
+}
+
+/* --------------------------------------------------------------------------
+   Pantalla 2: Profesionales y comparación lado a lado
+   -------------------------------------------------------------------------- */
+.wide-outline-btn {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.65rem 0.9rem;
+  background-color: var(--card-white);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.criteria-panel {
+  background-color: var(--card-white);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.criteria-panel[hidden] {
+  display: none;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  min-height: var(--touch-min);
+  padding: 0.45rem 0.6rem;
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-bone);
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+
+/* H6 Reconocimiento antes que recuerdo: Grid comparativo de dos columnas */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.compare-col.filtered-out {
+  opacity: 0.45;
+}
+
+.compare-card {
+  flex: 1;
+  padding: 0.75rem 0.65rem;
+}
+
+.compare-list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--navy);
+}
+
+.match-score {
+  margin-top: 0.2rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.compare-col .primary-btn {
+  width: 100%;
+  padding-inline: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Pantalla 3: Modo accesible (mínimo 18 px)
+   -------------------------------------------------------------------------- */
+.accessible-mode {
+  font-size: var(--font-accessible-base); /* 18px */
+}
+
+.accessible-mode .brand-title {
+  font-size: 1.35rem;
+}
+
+.font-toggle-btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.4rem 0.65rem;
+  background-color: var(--orange);
+  color: var(--navy);
+  border: 2px solid var(--card-white);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.accessible-feedback {
+  font-size: 1.125rem; /* 18px */
+}
+
+.accessible-feedback.large-confirm {
+  font-size: 1.35rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--orange);
+}
+
+.progress-block {
+  background-color: var(--card-white);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.9rem;
+}
+
+.step-text {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.progress-track {
+  width: 100%;
+  height: 16px;
+  background-color: var(--bg-bone);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--orange);
+  transition: width 0.25s ease;
+}
+
+.accessible-card .card-title {
+  font-size: 1.2rem;
+}
+
+.accessible-card .card-subtitle {
+  font-size: 1.125rem; /* 18px */
+  color: var(--navy);
+}
+
+.help-circle-btn {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  background-color: var(--bg-bone);
+  color: var(--navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.simple-help-box {
+  margin-top: 0.7rem;
+  padding: 0.75rem;
+  background-color: var(--bg-bone);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem; /* 18px */
+  color: var(--navy);
+}
+
+.simple-help-box p {
+  margin: 0;
+}
+
+.accessible-ai-box .ai-title {
+  font-size: 1.2rem;
+}
+
+.voice-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mic-icon {
+  font-size: 1.5rem;
+}
+
+.voice-prompt {
+  margin: 0.5rem 0 0.85rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.voice-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.voice-actions .primary-btn,
+.voice-actions .secondary-navy-btn {
+  flex: 1 1 120px;
+  min-height: 48px;
+  font-size: 1.125rem; /* 18px */
+}
+
+.secondary-navy-btn {
+  min-height: 48px;
+  padding: 0.6rem 1rem;
+  background-color: var(--navy);
+  color: var(--card-white);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Línea de tiempo de 4 puntos */
+.timeline {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  text-align: center;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  background-color: var(--border-soft);
+  z-index: 0;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--card-white);
+  border: 3px solid var(--navy);
+}
+
+.timeline-step.completed .dot {
+  background-color: var(--orange);
+  border-color: var(--navy);
+}
+
+.step-name {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 600;
+  color: var(--navy);
+  word-break: break-word;
+}
+
+.timeline-step.completed .step-name {
+  font-weight: 800;
+}
+
+/* Tres botones grandes en fila */
+.big-buttons-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+}
+
+.big-action-btn {
+  min-height: 56px;
+  padding: 0.65rem 0.4rem;
+  background-color: var(--navy);
+  color: var(--card-white);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius-md);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Enlace "Volver al modo manual" */
+.manual-link-wrapper {
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.manual-mode-link {
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--navy);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Media queries (mobile-first desde 320 px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 359px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+
+  .timeline::before {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) {
+  body {
+    padding: 0.75rem 0;
+  }
+
+  .app-wrapper {
+    min-height: calc(100dvh - 1.5rem);
+    border: 2px solid var(--navy);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .bottom-nav {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+}

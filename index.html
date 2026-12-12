@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo — Plataforma Laboral</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- H4 Consistencia y estándares: Selector superior uniforme para alternar segmentos -->
+    <nav class="segment-switcher" aria-label="Selector de perfil de usuario">
+      <button type="button" class="segment-btn active" data-target="screen-estudiantes" aria-pressed="true">Estudiantes</button>
+      <button type="button" class="segment-btn" data-target="screen-profesionales" aria-pressed="false">Profesionales</button>
+      <button type="button" class="segment-btn" data-target="screen-accesible" aria-pressed="false">Modo accesible</button>
+    </nav>
+
+    <!-- =====================================================================
+         PANTALLA 1: Estudiantes y recién egresados
+         ===================================================================== -->
+    <section id="screen-estudiantes" class="phone-screen active" aria-label="Vista para estudiantes y recién egresados">
+      <header class="app-header">
+        <h1 class="brand-title">Conecta Empleo</h1>
+        <button type="button" class="icon-btn demo-nav-btn" aria-label="Notificaciones" data-msg="Sección de demostración: Notificaciones">
+          <span aria-hidden="true">🔔</span>
+        </button>
+      </header>
+
+      <main class="screen-content">
+        <!-- H1 Visibilidad del estado del sistema: Área global de mensajes dinámicos -->
+        <div id="status-estudiantes" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <!-- H2 Relación entre el sistema y el mundo real: Sugerencia clara de aprendizaje -->
+        <div class="ai-box" aria-label="Simulación de IA">
+          <span class="ai-badge">Simulación de IA</span>
+          <h2 class="ai-title">Coach IA</h2>
+          <p class="ai-text">Te sugiero aprender:</p>
+          <button type="button" id="btn-chip-excel" class="chip-btn">Excel para análisis</button>
+        </div>
+
+        <h2 class="section-heading">Ofertas para ti:</h2>
+
+        <!-- Tarjeta 1: Practicante de Datos -->
+        <article class="card">
+          <div class="card-top-row">
+            <div>
+              <h3 class="card-title">Practicante de Datos</h3>
+              <p class="card-subtitle">Andina S.A.C. · S/ 1500</p>
+            </div>
+            <!-- H3 Control y libertad del usuario: Guardar o quitar de guardados fácilmente -->
+            <button type="button" id="btn-save-heart" class="heart-btn" aria-label="Guardar oferta" aria-pressed="false">♡</button>
+          </div>
+
+          <div class="alert-row">
+            <span class="deadline-tag">Vence en 2 días</span>
+          </div>
+
+          <!-- Detalles desplegables -->
+          <div id="more-details-1" class="collapsible-details" hidden>
+            <p><strong>Requisitos:</strong> Estudiante de últimos ciclos de Ingeniería, Estadística o afines. Manejo básico de hojas de cálculo y ganas de aprender.</p>
+          </div>
+
+          <div class="card-actions-row">
+            <!-- H5 Prevención de errores: El botón se desactiva tras enviar -->
+            <button type="button" class="primary-btn btn-apply">Postular</button>
+            <button type="button" id="btn-ver-mas" class="text-link-btn" aria-expanded="false" aria-controls="more-details-1">Ver más…</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Asistente de Marketing -->
+        <article class="card">
+          <h3 class="card-title">Asistente de Marketing</h3>
+          <p class="card-subtitle">S/ 1200 · Híbrido</p>
+        </article>
+
+        <!-- Tarjeta 3: Guardados -->
+        <article class="card card-saved-summary">
+          <div class="saved-info">
+            <h3 class="card-title">Guardados (<span id="saved-count">3</span>)</h3>
+            <p class="card-subtitle">Próximo cierre: 12 dic</p>
+          </div>
+          <span class="saved-bell" aria-hidden="true">🔔</span>
+        </article>
+      </main>
+
+      <!-- Ley de Fitts: Barra inferior fija con 4 zonas táctiles amplias -->
+      <nav class="bottom-nav" aria-label="Navegación principal estudiantes">
+        <button type="button" class="bottom-nav-item demo-nav-btn">Inicio</button>
+        <button type="button" class="bottom-nav-item demo-nav-btn">Ofertas</button>
+        <button type="button" class="bottom-nav-item demo-nav-btn">Aprender</button>
+        <button type="button" class="bottom-nav-item demo-nav-btn">Guardados</button>
+      </nav>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 2: Profesionales que quieren cambiar de sector
+         ===================================================================== -->
+    <section id="screen-profesionales" class="phone-screen" aria-label="Vista para profesionales en cambio de sector" hidden>
+      <header class="app-header">
+        <h1 class="brand-title">Conecta Empleo</h1>
+        <button type="button" class="icon-btn demo-nav-btn" aria-label="Abrir menú" data-msg="Sección de demostración: Menú">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </header>
+
+      <main class="screen-content">
+        <div id="status-profesionales" class="feedback-banner" role="status" aria-live="polite"></div>
+
+        <!-- Recuadro punteado Simulación de IA -->
+        <div class="ai-box" aria-label="Simulación de IA">
+          <span class="ai-badge">Simulación de IA</span>
+          <h2 class="ai-title">Sectores para ti (IA)</h2>
+          <div class="chips-group">
+            <button type="button" class="chip-btn sector-chip" data-sector="Datos">Datos</button>
+            <button type="button" class="chip-btn sector-chip" data-sector="Consultoría">Consultoría</button>
+          </div>
+        </div>
+
+        <!-- H7 Flexibilidad y eficiencia de uso: Filtro rápido de criterios -->
+        <button type="button" id="btn-toggle-criteria" class="wide-outline-btn" aria-expanded="false" aria-controls="criteria-panel">
+          <svg class="inline-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          Ajustar mis criterios
+        </button>
+
+        <!-- Panel simple de criterios -->
+        <form id="criteria-panel" class="criteria-panel" hidden>
+          <div class="form-field">
+            <label for="input-min-salary">Sueldo mínimo (S/):</label>
+            <input type="number" id="input-min-salary" min="0" step="500" value="4000">
+          </div>
+          <div class="form-field">
+            <label for="select-modality">Modalidad:</label>
+            <select id="select-modality">
+              <option value="Todas">Todas</option>
+              <option value="Híbrido">Híbrido</option>
+              <option value="Remoto">Remoto</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-btn">Aplicar</button>
+        </form>
+
+        <h2 class="section-heading">Comparar ofertas</h2>
+
+        <!-- H6 Reconocimiento antes que recuerdo: Comparación directa lado a lado -->
+        <div class="compare-grid">
+          <div class="compare-col" data-salary="5000" data-modality="Híbrido">
+            <article class="card compare-card">
+              <h3 class="card-title">Oferta A</h3>
+              <ul class="compare-list">
+                <li><strong>S/ 5000</strong></li>
+                <li>Híbrido</li>
+                <li>Miraflores</li>
+                <li>Seguro, bono</li>
+                <li>Crecimiento: alto</li>
+                <li class="match-score">Cumples 5 de 6</li>
+              </ul>
+            </article>
+            <button type="button" class="primary-btn btn-apply">Postular</button>
+          </div>
+
+          <div class="compare-col" data-salary="4500" data-modality="Remoto">
+            <article class="card compare-card">
+              <h3 class="card-title">Oferta B</h3>
+              <ul class="compare-list">
+                <li><strong>S/ 4500</strong></li>
+                <li>Remoto</li>
+                <li>Todo el país</li>
+                <li>Seguro</li>
+                <li>Crecimiento: medio</li>
+                <li class="match-score">Cumples 6 de 6</li>
+              </ul>
+            </article>
+            <button type="button" class="primary-btn btn-apply">Postular</button>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegación principal profesionales">
+        <button type="button" class="bottom-nav-item demo-nav-btn">Inicio</button>
+        <button type="button" class="bottom-nav-item demo-nav-btn">Sectores</button>
+        <button type="button" class="bottom-nav-item demo-nav-btn">Comparar</button>
+        <button type="button" class="bottom-nav-item demo-nav-btn">Estado</button>
+      </nav>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 3: Personas con poca experiencia digital o dificultades visuales
+         ===================================================================== -->
+    <section id="screen-accesible" class="phone-screen accessible-mode" aria-label="Vista en modo accesible" hidden>
+      <header class="app-header">
+        <h1 class="brand-title">Conecta Empleo</h1>
+        <!-- H7 Flexibilidad y eficiencia de uso: Ajuste rápido de tamaño tipográfico -->
+        <button type="button" id="btn-font-plus" class="font-toggle-btn" aria-pressed="false" aria-label="Aumentar tamaño de letra">A+</button>
+      </header>
+
+      <main class="screen-content">
+        <div id="status-accesible" class="feedback-banner accessible-feedback" role="status" aria-live="polite"></div>
+
+        <!-- H1 Visibilidad del estado del sistema: Indicador de progreso claro -->
+        <div class="progress-block">
+          <p id="step-label" class="step-text">Paso 2 de 4: revisa tus datos</p>
+          <div class="progress-track" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-labelledby="step-label">
+            <div id="progress-fill" class="progress-fill" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <!-- Tarjeta de oferta con ayuda contextual -->
+        <article class="card accessible-card">
+          <div class="card-top-row">
+            <div>
+              <h2 class="card-title">Practicante de Datos</h2>
+              <p class="card-subtitle">Andina SAC · S/ 1500</p>
+              <p class="card-subtitle">Híbrido</p>
+            </div>
+            <!-- H10 Ayuda y documentación: Explicación en lenguaje simple -->
+            <button type="button" id="btn-help-offer" class="help-circle-btn" aria-label="Ayuda sobre esta oferta" aria-expanded="false">?</button>
+          </div>
+          <div id="simple-help-box" class="simple-help-box" hidden>
+            <p>Es un trabajo de aprendizaje en análisis de datos. Pagan 1500 soles al mes y trabajarás algunos días en oficina y otros desde casa.</p>
+          </div>
+        </article>
+
+        <!-- Recuadro punteado Simulación de IA: Asistente de voz -->
+        <div id="voice-assistant-box" class="ai-box accessible-ai-box" aria-label="Simulación de IA">
+          <span class="ai-badge">Simulación de IA</span>
+          <div class="voice-header">
+            <span class="mic-icon" aria-hidden="true">🎙</span>
+            <h2 class="ai-title">Asistente de voz</h2>
+          </div>
+          <p class="voice-prompt">“¿Envío tu postulación?”</p>
+          <div class="voice-actions">
+            <button type="button" id="btn-voice-yes" class="primary-btn">Sí, enviar</button>
+            <button type="button" id="btn-voice-change" class="secondary-navy-btn">Cambiar</button>
+          </div>
+        </div>
+
+        <!-- H1 Visibilidad del estado del sistema: Línea de tiempo de 4 etapas -->
+        <article class="card accessible-card">
+          <h2 class="card-title">Estado de tu postulación</h2>
+          <ol class="timeline" aria-label="Etapas de postulación">
+            <li class="timeline-step completed">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="step-name">Entrada</span>
+            </li>
+            <li class="timeline-step completed">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="step-name">Revisión</span>
+            </li>
+            <li class="timeline-step" id="step-entrevista">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="step-name">Entrevista</span>
+            </li>
+            <li class="timeline-step" id="step-final">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="step-name">Final</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Ley de Fitts: 3 botones grandes en fila -->
+        <div class="big-buttons-row" role="navigation" aria-label="Acciones rápidas">
+          <button type="button" class="big-action-btn demo-nav-btn">Buscar</button>
+          <button type="button" class="big-action-btn demo-nav-btn">Estado</button>
+          <button type="button" class="big-action-btn demo-nav-btn">Ayuda</button>
+        </div>
+
+        <!-- H3 Control y libertad del usuario: Salida clara del modo asistido -->
+        <div class="manual-link-wrapper">
+          <button type="button" id="btn-manual-mode" class="manual-mode-link">Volver al modo manual</button>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
